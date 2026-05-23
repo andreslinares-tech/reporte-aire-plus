@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reporte Performance — Aire Plus · 23 May 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0b; --panel:#111114; --panel2:#16161a; --border:#26262c;
+    --ink:#ededee; --muted:#9a9aa3; --accent:#c2410c; --accent2:#ea580c;
+    --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --blue:#3b82f6;
+  }
+  body { background:var(--bg); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+  h1,h2,h3 { font-family:'Space Grotesk',Inter,sans-serif; letter-spacing:-0.02em; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; }
+  .panel2 { background:var(--panel2); border:1px solid var(--border); border-radius:10px; }
+  .grain::before {
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:0.04;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:500; }
+  .pill-orange { background:rgba(234,88,12,.15); color:#fdba74; border:1px solid rgba(234,88,12,.35); }
+  .pill-green { background:rgba(34,197,94,.12); color:#86efac; border:1px solid rgba(34,197,94,.3); }
+  .pill-amber { background:rgba(245,158,11,.12); color:#fcd34d; border:1px solid rgba(245,158,11,.3); }
+  .pill-blue { background:rgba(59,130,246,.12); color:#93c5fd; border:1px solid rgba(59,130,246,.3); }
+  .pill-muted { background:rgba(154,154,163,.1); color:#c4c4cc; border:1px solid rgba(154,154,163,.25); }
+  .kpi { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:36px; line-height:1; letter-spacing:-0.03em; }
+  .kpi-sub { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; }
+  .grad { background:linear-gradient(135deg,#fb923c 0%,#f43f5e 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  table.tbl { width:100%; border-collapse:collapse; }
+  table.tbl th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); padding:10px 12px; border-bottom:1px solid var(--border); font-weight:500; }
+  table.tbl td { padding:12px; border-bottom:1px solid #1d1d22; font-size:14px; }
+  table.tbl tr:hover { background:rgba(255,255,255,0.02); }
+  .bar-track { background:#1c1c22; height:6px; border-radius:999px; overflow:hidden; }
+  .bar-fill { height:100%; background:linear-gradient(90deg,#fb923c,#f43f5e); border-radius:999px; }
+  .stage-card { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .funnel-step { background:linear-gradient(135deg,rgba(234,88,12,.18),rgba(244,63,94,.15)); border:1px solid rgba(234,88,12,.35); border-radius:10px; padding:14px 18px; }
+  details > summary { list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+</style>
+</head>
+<body class="grain">
+
+<div class="max-w-6xl mx-auto px-6 py-12">
+
+  <!-- HERO -->
+  <header class="mb-12">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="pill pill-orange">REPORTE DE PERFORMANCE</span>
+      <span class="pill pill-muted">Últimos 365 días</span>
+      <span class="pill pill-muted">Corte: 23 May 2026</span>
+    </div>
+    <h1 class="text-5xl md:text-6xl font-bold tracking-tight mb-3">
+      <span class="grad">Aire Plus</span>
+    </h1>
+    <p class="text-xl text-gray-400 max-w-2xl">
+      Análisis integral de actividad comercial en Go High Level — leads, conversaciones, tiempos de respuesta y ventas — desde 23 May 2025 hasta 23 May 2026.
+    </p>
+  </header>
+
+  <!-- KPIs -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+    <div class="panel p-5">
+      <div class="kpi-sub">Contactos nuevos</div>
+      <div class="kpi">7,214</div>
+      <div class="text-xs text-gray-500 mt-2">de 7,248 totales en la cuenta</div>
+    </div>
+    <div class="panel p-5">
+      <div class="kpi-sub">Conversaciones activas</div>
+      <div class="kpi">1,030</div>
+      <div class="text-xs text-gray-500 mt-2">24,862 mensajes en ventana</div>
+    </div>
+    <div class="panel p-5">
+      <div class="kpi-sub">Oportunidades ganadas</div>
+      <div class="kpi">1</div>
+      <div class="text-xs text-gray-500 mt-2">$147 cerrados</div>
+    </div>
+    <div class="panel p-5">
+      <div class="kpi-sub">Tiempo mediano 1ra resp.</div>
+      <div class="kpi">1.3 h</div>
+      <div class="text-xs text-gray-500 mt-2">P90: 1.0 d</div>
+    </div>
+  </section>
+
+  <!-- RESUMEN EJECUTIVO -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-5">Resumen ejecutivo</h2>
+    <ul class="space-y-3 text-gray-300">
+      <li class="flex gap-3"><span class="text-orange-400 mt-1.5">●</span><span><b>Sofia</b> es el asesor con más actividad: 6,715 mensajes enviados y mediana de respuesta de <b>35 min</b>.</span></li><li class="flex gap-3"><span class="text-orange-400 mt-1.5">●</span><span>Respuesta más ágil: <b>Sofia</b> con mediana de <b>35 min</b> sobre 638 primeras respuestas.</span></li><li class="flex gap-3"><span class="text-orange-400 mt-1.5">●</span><span>Tiempo mediano global de primera respuesta a un lead: <b>1.3 h</b> (P90: 1.0 d).</span></li><li class="flex gap-3"><span class="text-orange-400 mt-1.5">●</span><span><b>75</b> conversaciones recibieron primera respuesta después de 24 horas — oportunidad de mejora directa.</span></li><li class="flex gap-3"><span class="text-orange-400 mt-1.5">●</span><span>En los últimos 12 meses entraron <b>7,214</b> contactos nuevos y se cerraron <b>1</b> oportunidades por <b>$147</b>.</span></li>
+    </ul>
+  </section>
+
+  <!-- VOLUMEN TEMPORAL -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-1">Volumen temporal</h2>
+    <p class="text-sm text-gray-500 mb-6">Mensajes diarios (barras) y contactos nuevos por día (línea), últimos 12 meses.</p>
+    <div style="height:280px"><canvas id="timeChart"></canvas></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+      <div class="panel2 p-4"><div class="kpi-sub">Inbound</div><div class="text-2xl font-semibold">9,544</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Outbound</div><div class="text-2xl font-semibold">15,318</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Ratio out/in</div><div class="text-2xl font-semibold">1.60</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Promedio diario msj.</div><div class="text-2xl font-semibold">68</div></div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE POR ASESOR -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-1">Performance por asesor</h2>
+    <p class="text-sm text-gray-500 mb-6">Volumen, tiempos de respuesta y oportunidades cerradas. Ordenado por mensajes enviados.</p>
+    <div class="overflow-x-auto">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Asesor</th>
+            <th class="text-right">Leads asignados</th>
+            <th class="text-right">Msj enviados</th>
+            <th class="text-right">1as respuestas</th>
+            <th class="text-right">Mediana 1ra resp.</th>
+            <th class="text-right">P90 resp.</th>
+            <th class="text-right">Opps ganadas</th>
+            <th class="text-right">$ Cerrado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="font-medium">Sofia</div></td>
+            <td class="text-right">707</td>
+            <td class="text-right">6,715</td>
+            <td class="text-right">638</td>
+            <td class="text-right">35 min</td>
+            <td class="text-right text-gray-500">14.8 h</td>
+            <td class="text-right">0 <span class="text-gray-600">/ 341</span></td>
+            <td class="text-right font-semibold">$0</td>
+          </tr>
+          <tr>
+            <td><div class="font-medium">Emmanuel</div></td>
+            <td class="text-right">185</td>
+            <td class="text-right">3,494</td>
+            <td class="text-right">65</td>
+            <td class="text-right">1.2 d</td>
+            <td class="text-right text-gray-500">20.8 d</td>
+            <td class="text-right">1 <span class="text-gray-600">/ 20</span></td>
+            <td class="text-right font-semibold">$147</td>
+          </tr>
+          <tr>
+            <td><div class="font-medium">Douglas</div></td>
+            <td class="text-right">28</td>
+            <td class="text-right">1,655</td>
+            <td class="text-right">11</td>
+            <td class="text-right">3.7 h</td>
+            <td class="text-right text-gray-500">17.5 h</td>
+            <td class="text-right">0 <span class="text-gray-600">/ 26</span></td>
+            <td class="text-right font-semibold">$0</td>
+          </tr>
+          <tr>
+            <td><div class="font-medium">Andres</div></td>
+            <td class="text-right">0</td>
+            <td class="text-right">38</td>
+            <td class="text-right">1</td>
+            <td class="text-right">2.1 d</td>
+            <td class="text-right text-gray-500">2.1 d</td>
+            <td class="text-right">0 <span class="text-gray-600">/ 0</span></td>
+            <td class="text-right font-semibold">$0</td>
+          </tr>
+          <tr>
+            <td><div class="font-medium">Juan</div></td>
+            <td class="text-right">1</td>
+            <td class="text-right">1</td>
+            <td class="text-right">1</td>
+            <td class="text-right">2.0 d</td>
+            <td class="text-right text-gray-500">2.0 d</td>
+            <td class="text-right">0 <span class="text-gray-600">/ 0</span></td>
+            <td class="text-right font-semibold">$0</td>
+          </tr>
+          <tr>
+            <td><div class="font-medium">Edith</div></td>
+            <td class="text-right">0</td>
+            <td class="text-right">1</td>
+            <td class="text-right">0</td>
+            <td class="text-right">—</td>
+            <td class="text-right text-gray-500">—</td>
+            <td class="text-right">0 <span class="text-gray-600">/ 0</span></td>
+            <td class="text-right font-semibold">$0</td>
+          </tr>
+          <tr>
+            <td><div class="font-medium">Rafael</div></td>
+            <td class="text-right">0</td>
+            <td class="text-right">0</td>
+            <td class="text-right">0</td>
+            <td class="text-right">—</td>
+            <td class="text-right text-gray-500">—</td>
+            <td class="text-right">0 <span class="text-gray-600">/ 0</span></td>
+            <td class="text-right font-semibold">$0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-6">
+      <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">Mediana de tiempo de primera respuesta por asesor (menor = mejor)</h3>
+      <div style="height:260px"><canvas id="lagChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- TIEMPOS DE RESPUESTA -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-1">Tiempos de primera respuesta</h2>
+    <p class="text-sm text-gray-500 mb-6">Distribución del tiempo que tardó el equipo en responder al primer mensaje de un lead. 716 conversaciones medidas.</p>
+    <div style="height:240px"><canvas id="distChart"></canvas></div>
+    <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+      <div class="panel2 p-4"><div class="kpi-sub">&lt; 15 min</div><div class="text-xl font-semibold text-green-400">308 (43%)</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">15 min - 4 h</div><div class="text-xl font-semibold text-amber-400">256</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">4 - 24 h</div><div class="text-xl font-semibold text-orange-400">77</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">&gt; 24 h ⚠️</div><div class="text-xl font-semibold text-red-400">75</div></div>
+    </div>
+  </section>
+
+  <!-- FUNNEL POR TAG -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-1">Tags más usados en contactos nuevos</h2>
+    <p class="text-sm text-gray-500 mb-6">Distribución de etiquetas aplicadas a los 7,214 contactos creados en la ventana.</p>
+    <div class="space-y-2">
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">dentro del bot</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">779</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">asesor</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:5%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">38</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">programar un mantenimiento</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:4%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">33</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">problema con el aire</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:3%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">26</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">instalar-desinstalar equipo</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:1%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">4</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">test</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:0%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">2</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">cliente</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:0%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">1</div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-48 truncate text-sm">calificado</div>
+        <div class="flex-1 bar-track"><div class="bar-fill" style="width:0%"></div></div>
+        <div class="w-16 text-right text-sm font-medium">1</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE & VENTAS -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-1">Pipeline & ventas</h2>
+    <p class="text-sm text-gray-500 mb-6">Estado de oportunidades en cada pipeline (datos completos, no limitados a la ventana).</p>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="panel2 p-4"><div class="kpi-sub">Total opps</div><div class="text-2xl font-semibold">387</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Abiertas</div><div class="text-2xl font-semibold text-blue-400">386</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Ganadas</div><div class="text-2xl font-semibold text-green-400">1</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Tasa cierre</div><div class="text-2xl font-semibold">100.0%</div></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-3 mb-6">
+      <div class="panel2 p-4"><div class="kpi-sub">Valor abierto</div><div class="text-xl font-semibold">$4.139</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Valor ganado</div><div class="text-xl font-semibold text-green-400">$147</div></div>
+      <div class="panel2 p-4"><div class="kpi-sub">Valor total registrado</div><div class="text-xl font-semibold">$4.286</div></div>
+    </div>
+
+    <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3">Por pipeline</h3>
+    <div class="grid md:grid-cols-2 gap-3 mb-6">
+      <div class="stage-card">
+        <div class="font-medium mb-2">ACTIVAR / DESACTIVAR BOT</div>
+        <div class="flex gap-2 flex-wrap text-xs">
+          <span class="pill pill-blue">1 abiertas</span>
+          <span class="pill pill-green">0 ganadas</span>
+          <span class="pill pill-muted">0 perdidas</span>
+          <span class="pill pill-muted">0 abandonadas</span>
+        </div>
+        <div class="text-xs text-gray-500 mt-2">Total: 1</div>
+      </div>
+      <div class="stage-card">
+        <div class="font-medium mb-2">AIRE ACONDICIONADO</div>
+        <div class="flex gap-2 flex-wrap text-xs">
+          <span class="pill pill-blue">3 abiertas</span>
+          <span class="pill pill-green">0 ganadas</span>
+          <span class="pill pill-muted">0 perdidas</span>
+          <span class="pill pill-muted">0 abandonadas</span>
+        </div>
+        <div class="text-xs text-gray-500 mt-2">Total: 3</div>
+      </div>
+      <div class="stage-card">
+        <div class="font-medium mb-2">Pipeline de Calificación</div>
+        <div class="flex gap-2 flex-wrap text-xs">
+          <span class="pill pill-blue">1 abiertas</span>
+          <span class="pill pill-green">0 ganadas</span>
+          <span class="pill pill-muted">0 perdidas</span>
+          <span class="pill pill-muted">0 abandonadas</span>
+        </div>
+        <div class="text-xs text-gray-500 mt-2">Total: 1</div>
+      </div>
+      <div class="stage-card">
+        <div class="font-medium mb-2">Reparaciones</div>
+        <div class="flex gap-2 flex-wrap text-xs">
+          <span class="pill pill-blue">2 abiertas</span>
+          <span class="pill pill-green">0 ganadas</span>
+          <span class="pill pill-muted">0 perdidas</span>
+          <span class="pill pill-muted">0 abandonadas</span>
+        </div>
+        <div class="text-xs text-gray-500 mt-2">Total: 2</div>
+      </div>
+      <div class="stage-card">
+        <div class="font-medium mb-2">SERV + COTIZACIÓN AIREPLPUS</div>
+        <div class="flex gap-2 flex-wrap text-xs">
+          <span class="pill pill-blue">379 abiertas</span>
+          <span class="pill pill-green">1 ganadas</span>
+          <span class="pill pill-muted">0 perdidas</span>
+          <span class="pill pill-muted">0 abandonadas</span>
+        </div>
+        <div class="text-xs text-gray-500 mt-2">Total: 380</div>
+      </div>
+    </div>
+
+    <details class="panel2 p-4 mt-4">
+      <summary class="font-medium flex items-center justify-between">
+        <span>Detalle por etapa (todas las pipelines)</span>
+        <span class="text-xs text-gray-500">click para expandir</span>
+      </summary>
+      <table class="tbl mt-4">
+        <thead><tr><th>Etapa</th><th class="text-right">Opps</th><th class="text-right">Valor</th></tr></thead>
+        <tbody>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / COTIZACIÓN ENVIADA</td><td class="text-right">111</td><td class="text-right">$3.819</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / ADQUIRIR EQUIPO</td><td class="text-right">84</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / NO COMPLETA FORMULARIO 100%</td><td class="text-right">46</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / PROGRAMAR MANTENIMIENTO</td><td class="text-right">45</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / PROBLEMA CON AIRE</td><td class="text-right">30</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / HABLAR CON UN ASESOR</td><td class="text-right">25</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / COTIZACIÓN ACEPTADA</td><td class="text-right">17</td><td class="text-right">$147</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / INSTALAR / DESINSTALAR EQUIPO</td><td class="text-right">15</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / COTIZACIÓN RECHAZADA</td><td class="text-right">5</td><td class="text-right">$270</td></tr>
+          <tr><td class="text-sm">AIRE ACONDICIONADO / NO RESPONDE</td><td class="text-right">2</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">Reparaciones / Cotización aceptada</td><td class="text-right">2</td><td class="text-right">$50</td></tr>
+          <tr><td class="text-sm">SERV + COTIZACIÓN AIREPLPUS / TIENE PROYECTO</td><td class="text-right">2</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">ACTIVAR / DESACTIVAR BOT / ACTIVAR BOT</td><td class="text-right">1</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">AIRE ACONDICIONADO / LG INVERTER</td><td class="text-right">1</td><td class="text-right">$0</td></tr>
+          <tr><td class="text-sm">Pipeline de Calificación / Completa FORMULARIO (No calificado)</td><td class="text-right">1</td><td class="text-right">$0</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <!-- CANALES -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-1">Canales de conversación</h2>
+    <p class="text-sm text-gray-500 mb-6">Distribución de canales en las 1,038 conversaciones de la cuenta.</p>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div class="panel2 p-4 flex items-center justify-between">
+        <div class="text-sm">WhatsApp (proveedor)</div>
+        <div class="text-xl font-semibold">919</div>
+      </div>
+      <div class="panel2 p-4 flex items-center justify-between">
+        <div class="text-sm">Email</div>
+        <div class="text-xl font-semibold">60</div>
+      </div>
+      <div class="panel2 p-4 flex items-center justify-between">
+        <div class="text-sm">Facebook Messenger</div>
+        <div class="text-xl font-semibold">44</div>
+      </div>
+      <div class="panel2 p-4 flex items-center justify-between">
+        <div class="text-sm">SMS</div>
+        <div class="text-xl font-semibold">7</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANEXO METODOLÓGICO -->
+  <section class="panel p-7 mb-12">
+    <h2 class="text-2xl font-semibold mb-4">Anexo metodológico</h2>
+    <div class="space-y-3 text-sm text-gray-400">
+      <p><b class="text-gray-200">Fuente:</b> API V2 oficial de Go High Level (services.leadconnectorhq.com), endpoints <code class="text-orange-300">/contacts/search</code>, <code class="text-orange-300">/conversations/search</code>, <code class="text-orange-300">/conversations/{id}/messages</code> y <code class="text-orange-300">/opportunities/search</code>. Extracción realizada el 23 May 2026.</p>
+      <p><b class="text-gray-200">Ventana:</b> 365 días corridos previos al corte. Las métricas de pipeline/ventas se calculan sobre el total histórico de oportunidades por relevancia comercial; las métricas de actividad (mensajes, leads nuevos, tiempos de respuesta) se restringen a la ventana.</p>
+      <p><b class="text-gray-200">Tiempo de primera respuesta:</b> minutos entre el primer mensaje <i>inbound</i> de un lead y la primera respuesta <i>humana</i> posterior (mensaje outbound con asesor identificado). Se excluyen auto-respuestas de bot/workflow y conversaciones iniciadas por la empresa (campañas salientes).</p>
+      <p><b class="text-gray-200">Asesor que responde:</b> determinado por el campo <code class="text-orange-300">userId</code> del primer mensaje outbound. Cuando es nulo, la respuesta fue automatizada (workflow o bot) y no se atribuye a un asesor humano.</p>
+      <p><b class="text-gray-200">Mensajes contados:</b> se incluyen únicamente tipos conversacionales reales (SMS, WhatsApp, Email, Facebook, Instagram, Live Chat). Se excluyen eventos de sistema (cambios de pipeline, citas, facturas, notas internas).</p>
+      <p><b class="text-gray-200">Total mensajes en cuenta:</b> 25,672 (incluyendo eventos de sistema); 25,113 mensajes conversacionales reales analizados.</p>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-gray-600 mt-12">
+    Generado por Andrés Linares — 23 May 2026 · Aire Plus · Go High Level Location GVGCFnvtyaXWrsPdVPwA
+  </footer>
+
+</div>
+
+<script>
+const COMMON = {
+  plugins: { legend: { labels: { color: '#c4c4cc', font: { family: 'Inter' } } } },
+  scales: {
+    x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#71717a', font: { size: 10 } } },
+    y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#71717a' } }
+  }
+};
+
+// Time chart
+new Chart(document.getElementById('timeChart'), {
+  type: 'bar',
+  data: {
+    labels: ["2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05"],
+    datasets: [
+      { label: 'Mensajes', data: [1005, 3362, 5454, 1688, 2347, 5382, 4117, 784, 544, 166, 8, 3, 2], backgroundColor: 'rgba(234,88,12,0.6)', borderRadius: 3, yAxisID:'y' },
+      { label: 'Contactos nuevos', type:'line', data: [58, 162, 211, 48, 91, 243, 115, 23, 50, 6208, 3, 1, 1], borderColor: '#fb923c', backgroundColor:'#fb923c', tension:0.3, pointRadius:3, yAxisID:'y1' },
+      { label: 'Conversaciones nuevas', type:'line', data: [58, 162, 211, 47, 91, 242, 110, 21, 50, 7, 3, 1, 1], borderColor: '#3b82f6', backgroundColor:'#3b82f6', tension:0.3, pointRadius:3, yAxisID:'y1' }
+    ]
+  },
+  options: {
+    ...COMMON, responsive:true, maintainAspectRatio:false,
+    scales: {
+      x: COMMON.scales.x,
+      y: { ...COMMON.scales.y, position:'left', title:{display:true,text:'Mensajes',color:'#71717a'} },
+      y1: { position:'right', grid:{display:false}, ticks:{color:'#71717a'}, title:{display:true,text:'Contactos',color:'#71717a'} }
+    }
+  }
+});
+
+// Lag chart per user
+new Chart(document.getElementById('lagChart'), {
+  type: 'bar',
+  data: {
+    labels: ["Sofia", "Emmanuel", "Douglas", "Andres", "Juan"],
+    datasets: [{
+      label: 'Mediana 1ra resp. (min)',
+      data: [34.7, 1736.9, 221.2, 2976.2, 2865.1],
+      backgroundColor: 'rgba(234,88,12,0.5)',
+      borderColor: '#fb923c', borderWidth: 1, borderRadius: 3
+    }]
+  },
+  options: {
+    ...COMMON, indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins: { legend: { display: false } }
+  }
+});
+
+// Distribution
+new Chart(document.getElementById('distChart'), {
+  type: 'bar',
+  data: {
+    labels: ["<5 min", "5-15 min", "15-60 min", "1-4 h", "4-24 h", ">24 h"],
+    datasets: [{
+      label: 'Conversaciones',
+      data: [248, 60, 41, 215, 77, 75],
+      backgroundColor: ['#22c55e','#86efac','#fcd34d','#fb923c','#f97316','#ef4444'],
+      borderRadius: 4
+    }]
+  },
+  options: { ...COMMON, responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} } }
+});
+</script>
+
+</body>
+</html>
